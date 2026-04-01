@@ -22,6 +22,7 @@
 #include "metal/system/mt_commandbuffer.h"
 #include "metal/system/mt_hwbuffer.h"
 #include "metal/system/mt_renderdevice.h"
+#include "metal/renderer/mt_debug.h"
 #include "metal/textures/mt_sampler.h"
 #include "metal/textures/mt_texture.h"
 #include "printf.h"
@@ -232,6 +233,7 @@ public:
       }
 
       // Draw quad (1 triangle covering the screen)
+      fb->GetDebugManager()->RecordDrawCallCategory(3, 3, "postprocess");
       encoder->drawPrimitives(MTL::PrimitiveTypeTriangle,
                               (NS::UInteger)FFlatVertexBuffer::PRESENT_INDEX,
                               (NS::UInteger)3);
